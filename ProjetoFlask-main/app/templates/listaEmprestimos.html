@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    {% include 'nav.html' %}
+    <hr>
+    <div class="row mt-4 text-center">
+        <h3>Lista de Empréstimos</h3>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Livro</th>
+                <th>Aluno</th>
+                <th>Data Empréstimo</th>
+                <th>Data Devolução Prevista</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emprestimo in emprestimos %}
+            <tr>
+                <td>{{ emprestimo.livro.titulo }}</td>
+                <td>{{ emprestimo.aluno.nome }} {{ emprestimo.aluno.sobrenome }}</td>
+                <td>{{ emprestimo.data_criacao.strftime('%d/%m/%Y') }}</td>
+                <td>{{ emprestimo.data_devolucao_prevista.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    {% if emprestimo.devolvido %}
+                        Devolvido
+                    {% elif emprestimo.data_devolucao_prevista < now %}
+                        Atrasado
+                    {% else %}
+                        Emprestado
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

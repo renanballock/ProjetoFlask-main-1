@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    {% include 'nav.html' %}
+    <hr>
+    <div class="row mt-4 text-center">
+        <h3>Lista de Livros</h3>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Editora</th>
+                <th>Ano</th>
+                <th>ISBN</th>
+                <th>Categoria</th>
+                <th>Quantidade</th>
+                <th>Detalhes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.autor }}</td>
+                <td>{{ livro.editora }}</td>
+                <td>{{ livro.ano_publicacao }}</td>
+                <td>{{ livro.isbn }}</td>
+                <td>{{ livro.categoria }}</td>
+                <td>{{ livro.quantidade }}</td>
+                <td>
+                    <a href="{{ url_for('detalhe_livro', id=livro.id) }}" class="btn btn-light">Detalhes</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

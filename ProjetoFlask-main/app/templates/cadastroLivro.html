@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    {% include 'nav.html' %}
+    <hr>
+    <div class="row mt-4 text-center">
+        <h3>Cadastro de Livro</h3>
+    </div>
+    <form method="post" class="row mt-4 p-4 round border shadow">
+        {{ form.csrf_token }}
+
+        {{ form.titulo.label() }}
+        {{ form.titulo(class="form-control") }}
+
+        {{ form.autor.label() }}
+        {{ form.autor(class="form-control") }}
+
+        {{ form.editora.label() }}
+        {{ form.editora(class="form-control") }}
+
+        {{ form.ano_publicacao.label() }}
+        {{ form.ano_publicacao(class="form-control") }}
+
+        {{ form.isbn.label() }}
+        {{ form.isbn(class="form-control") }}
+
+        {{ form.categoria.label() }}
+        {{ form.categoria(class="form-control") }}
+
+        {{ form.quantidade.label() }}
+        {{ form.quantidade(class="form-control") }}
+
+        {{ form.btnSubmit(class="btn btn-primary col-12 mt-3") }}
+    </form>
+</div>
+{% endblock %}

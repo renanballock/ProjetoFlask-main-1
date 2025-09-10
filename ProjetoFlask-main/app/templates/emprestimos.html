@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    {% include 'nav.html' %}
+    <hr>
+    <div class="row mt-4 text-center">
+        <h3>Registrar Empréstimo</h3>
+    </div>
+    <form method="post" class="row mt-4 p-4 round border shadow">
+        {{ form.csrf_token }}
+
+        {{ form.livro_id.label() }}
+        {{ form.livro_id(class="form-control") }}
+
+        {{ form.aluno_id.label() }}
+        {{ form.aluno_id(class="form-control") }}
+
+        {{ form.data_devolucao_prevista.label() }}
+        {{ form.data_devolucao_prevista(class="form-control") }}
+
+        {{ form.btnSubmit(class="btn btn-primary col-12 mt-3") }}
+    </form>
+</div>
+{% endblock %}
