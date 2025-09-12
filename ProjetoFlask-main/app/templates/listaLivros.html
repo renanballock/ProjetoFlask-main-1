@@ -4,10 +4,20 @@
 <div class="container">
     {% include 'nav.html' %}
     <hr>
+
+    <!-- Mensagens flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
     <div class="row mt-4 text-center">
         <h3>Lista de Livros</h3>
     </div>
-    <table class="table">
+    <table class="table table-striped mt-3">
         <thead>
             <tr>
                 <th>Título</th>
@@ -17,7 +27,7 @@
                 <th>ISBN</th>
                 <th>Categoria</th>
                 <th>Quantidade</th>
-                <th>Detalhes</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -31,7 +41,12 @@
                 <td>{{ livro.categoria }}</td>
                 <td>{{ livro.quantidade }}</td>
                 <td>
-                    <a href="{{ url_for('detalhe_livro', id=livro.id) }}" class="btn btn-light">Detalhes</a>
+                    <a href="{{ url_for('detalhe_livro', id=livro.id) }}" class="btn btn-light btn-sm">Detalhes</a>
+                    {% if livro.quantidade > 0 %}
+                        <a href="{{ url_for('emprestimo_novo') }}" class="btn btn-primary btn-sm">Emprestar</a>
+                    {% else %}
+                        <span class="badge bg-danger">Indisponível</span>
+                    {% endif %}
                 </td>
             </tr>
             {% endfor %}

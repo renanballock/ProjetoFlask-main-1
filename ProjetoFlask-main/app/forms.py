@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, PasswordField, IntegerField, DateField
+from wtforms import StringField, SubmitField, PasswordField, IntegerField, DateField, SelectField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError
 from app.models import User, Livro
 from app import db, bcrypt
@@ -28,6 +28,7 @@ class UserForm(FlaskForm):
         db.session.commit()
         return user
 
+
 class LoginForm(FlaskForm):
     email = StringField('E-mail', validators=[DataRequired(), Email()])
     senha = PasswordField('Senha', validators=[DataRequired()])
@@ -38,6 +39,7 @@ class LoginForm(FlaskForm):
         if user and bcrypt.check_password_hash(user.senha, self.senha.data):
             return user
         raise ValidationError('Email ou senha incorretos.')
+
 
 class LivroForm(FlaskForm):
     titulo = StringField('Título', validators=[DataRequired()])
@@ -63,8 +65,16 @@ class LivroForm(FlaskForm):
         db.session.commit()
         return livro
 
+
 class EmprestimoForm(FlaskForm):
-    livro_id = IntegerField('ID do Livro', validators=[DataRequired()])
-    aluno_id = IntegerField('ID do Aluno', validators=[DataRequired()])
+    livro_id = SelectField('Livro', coerce=int, validators=[DataRequired()])
+    aluno_id = SelectField('Aluno', coerce=int, validators=[DataRequired()])
     data_devolucao_prevista = DateField('Data de Devolução Prevista', validators=[DataRequired()])
     btnSubmit = SubmitField('Registrar Empréstimo')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Preenche o select com os livros disponíveis
+        self.livro_id.choices = [(livro.id, f"{livro.titulo} (Qtd: {livro.quantidade})") for livro in Livro.query.all()]
+        # Preenche o select com os usuários
+        self.aluno_id.choices = [(user.id, f"{user.nome} {user.sobrenome}") for user in User.query.all()]

@@ -7,14 +7,24 @@
     <div class="row mt-4 text-center">
         <h3>Registrar Empréstimo</h3>
     </div>
-    <form method="post" class="row mt-4 p-4 round border shadow">
+
+    <!-- Mensagens flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="row mt-4 p-4 rounded border shadow">
         {{ form.csrf_token }}
 
         {{ form.livro_id.label() }}
-        {{ form.livro_id(class="form-control") }}
+        {{ form.livro_id(class="form-select") }}
 
         {{ form.aluno_id.label() }}
-        {{ form.aluno_id(class="form-control") }}
+        {{ form.aluno_id(class="form-select") }}
 
         {{ form.data_devolucao_prevista.label() }}
         {{ form.data_devolucao_prevista(class="form-control") }}

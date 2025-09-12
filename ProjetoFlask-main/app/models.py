@@ -33,6 +33,8 @@ class Emprestimo(db.Model):
     data_criacao = db.Column(db.DateTime, default=datetime.now)
     data_devolucao_prevista = db.Column(db.DateTime, nullable=False)
     devolvido = db.Column(db.Boolean, default=False)
+    # Novo campo para registrar quando realmente devolveu
+    data_devolucao_real = db.Column(db.DateTime, nullable=True)
 
 class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
